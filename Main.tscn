@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://y1xlby7abx2l"]
+
+[ext_resource type="Script" uid="uid://bjnpxnm124ex8" path="res://game_manager.gd" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://gvmgycslnqib" path="res://Block.tscn" id="2_uu6xs"]
+[ext_resource type="Texture2D" uid="uid://canl5yhqvk5xa" path="res://background.png" id="3_r0du0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
+size = Vector2(1000, 40)
+
+[node name="Main" type="Node2D" unique_id=1296539039]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1795674886]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=36022591]
+shape = SubResource("RectangleShape2D_uu6xs")
+
+[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=913602042]
+offset_left = -500.0
+offset_top = -20.0
+offset_right = 500.0
+offset_bottom = 20.0
+color = Color(0.6509804, 1, 1, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1515805548]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=450870261]
+
+[node name="BlockCountLabel" type="Label" parent="CanvasLayer" unique_id=767739531]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 112.0
+offset_bottom = 43.0
+text = "Blocks: 0/20"
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=217413613]
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 81.0
+offset_bottom = 68.0
+text = "Score: 0"
+
+[node name="TargetLabel" type="Label" parent="CanvasLayer" unique_id=133897872]
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 106.0
+offset_bottom = 140.0
+text = "Target: 200"
+
+[node name="GameOverMenu" type="Control" parent="CanvasLayer" unique_id=104474032]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LoseLabel" type="Label" parent="CanvasLayer/GameOverMenu" unique_id=826303201]
+layout_mode = 0
+offset_left = 533.0
+offset_top = 131.0
+offset_right = 600.0
+offset_bottom = 154.0
+scale = Vector2(2, 2)
+text = "You Lost"
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverMenu" unique_id=330924935]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 202.0
+offset_right = 602.0
+offset_bottom = 233.0
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/GameOverMenu" unique_id=80113505]
+layout_mode = 0
+offset_left = 612.0
+offset_top = 201.0
+offset_right = 654.0
+offset_bottom = 232.0
+text = "Quit"
+
+[node name="ShopMenu" type="Control" parent="CanvasLayer" unique_id=66817264]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ShopTitleLabel" type="Label" parent="CanvasLayer/ShopMenu" unique_id=1709599727]
+layout_mode = 0
+offset_left = 533.0
+offset_top = 131.0
+offset_right = 600.0
+offset_bottom = 154.0
+scale = Vector2(2, 2)
+text = "Shop"
+
+[node name="BuyBlockButton" type="Button" parent="CanvasLayer/ShopMenu" unique_id=2004157527]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 202.0
+offset_right = 525.0
+offset_bottom = 233.0
+text = "Buy"
+
+[node name="BuyGoldButton" type="Button" parent="CanvasLayer/ShopMenu" unique_id=1721563590]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 202.0
+offset_right = 265.0
+offset_bottom = 233.0
+text = "Buy"
+
+[node name="NextStageButton" type="Button" parent="CanvasLayer/ShopMenu" unique_id=45556250]
+layout_mode = 0
+offset_left = 612.0
+offset_top = 201.0
+offset_right = 654.0
+offset_bottom = 232.0
+text = "Next"
+
+[node name="BlockSpawner" type="Node2D" parent="." unique_id=329466871]
+
+[node name="GameManager" type="Node" parent="." unique_id=1236011096]
+script = ExtResource("1_glv2v")
+block_scene = ExtResource("2_uu6xs")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1335923835]
+z_index = -100
+position = Vector2(0, -3650)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("3_r0du0")
